@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<title>Lab 4 - JSON & jQuery</title>
+<script src="https://ajax.googleapis.com/ajax/libs/jquery/3.7.1/jquery.min.js"></script>
+<style>
+body {
+    font-family: Arial, sans-serif;
+    padding: 20px;
+    background: #f9f9f9;
+}
+.box {
+    margin-bottom: 12px;
+    padding: 15px;
+    background: #fff;
+    border-radius: 8px;
+    border: 1px solid #ddd;
+}
+.myStyle {
+    background-color: coral;
+    padding: 16px;
+    color: #fff;
+}
+</style>
+</head>
+<body>
+
+<h1>Lab 4 — JSON & jQuery</h1>
+
+<div id="output" class="box">
+<h2>Book Information</h2>
+<p>Loading...</p>
+</div>
+
+<div id="myElement">Original Text</div>
+<div id="myDIV"><p>I am inside myDIV.</p></div>
+<button id="myButton">Click me</button>
+
+<script>
+$(document).ready(function() {
+
+    // ✅ 内置 JSON 数据
+    const data = {
+        "books": [
+            {
+                "title": "The Great Gatsby",
+                "author": "F. Scott Fitzgerald",
+                "publicationYear": 1925,
+                "genres": ["Fiction", "Classics"]
+            },
+            {
+                "title": "To Kill a Mockingbird",
+                "author": "Harper Lee",
+                "publicationYear": 1960,
+                "genres": ["Fiction", "Coming-of-Age"]
+            }
+        ]
+    };
+
+    // Console 输出书本信息
+    data.books.forEach((book, index) => {
+        console.log(`Book ${index + 1}:`);
+        console.log(` Title: ${book.title}`);
+        console.log(` Author: ${book.author}`);
+        console.log(` Year: ${book.publicationYear}`);
+        console.log(` Genres: ${book.genres.join(', ')}`);
+        console.log('-------------------------------');
+    });
+
+    // 显示书本信息在页面上
+    let htmlOutput = '';
+    data.books.forEach((book, i) => {
+        htmlOutput += `
+        <div class="box">
+            <h3>Book ${i + 1}</h3>
+            <p><strong>Title:</strong> ${book.title}</p>
+            <p><strong>Author:</strong> ${book.author}</p>
+            <p><strong>Year:</strong> ${book.publicationYear}</p>
+            <p><strong>Genres:</strong> ${book.genres.join(', ')}</p>
+        </div>
+        `;
+    });
+    $('#output').html(htmlOutput);
+
+    // jQuery DOM 示例
+    $('#myElement').text('Modified Text');   // Equivalent to textContent
+    $('#myDIV').addClass('myStyle');         // Equivalent to classList.add
+    $('#myButton').on('click', function() {  // Equivalent to addEventListener
+        alert('Button clicked!');
+    });
+
+});
+</script>
+
+</body>
+</html>
